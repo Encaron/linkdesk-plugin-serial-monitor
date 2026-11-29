@@ -200,5 +200,9 @@
   "{ portName?, baudRate?, dataBits?, stopBits?, parity?, encoding?, sessionId? }": "{ portName?, baudRate?, dataBits?, stopBits?, parity?, encoding?, sessionId? }",
   "{ coding: UTF-8|GB2312|Shift-JIS|Latin-1, sessionId? }": "{ coding: UTF-8|GB2312|Shift-JIS|Latin-1, sessionId? }",
   "text | hex": "text | hex",
-  "把接收区当前内容导出为 .txt 日志文件（弹保存对话框）。无视图时用 serial-monitor.readSince（entry/R0）取接收日志。": "Exports the current receive area as a .txt file (save dialog). Without a view, use serial-monitor.readSince (entry/R0) to read the receive log."
+  "把接收区当前内容导出为 .txt 日志文件（弹保存对话框）。无视图时用 serial-monitor.readSince（entry/R0）取接收日志。": "Exports the current receive area as a .txt file (save dialog). Without a view, use serial-monitor.readSince (entry/R0) to read the receive log.",
+  "端口与会话": "Port & Session",
+  "收发与读取": "Send & Read",
+  "接收区操作": "Receive Area",
+  "显示开关": "Display Toggles"
 }

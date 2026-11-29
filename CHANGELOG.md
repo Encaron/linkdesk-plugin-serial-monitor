@@ -1,5 +1,10 @@
 # 更新日志
 
+## v1.0.47（2026-11-30）
+
+- 命令分组声明补齐（照归一台账 v2）：28 条命令逐条补 `category` 二级分组（端口与会话 6 · 收发与读取 7 · 接收区操作 9 · 显示开关 6）；组名英译住 `i18n/en.json`（宿主解析纪律）。
+- `minAppVersion` 0.2.65 → 0.2.67（零兼容口径，随最新壳版）。
+
 ## v1.0.46（2026-11-25）
 
 - **拔插后状态可信（❶/❹/❺）**：`open` 改为「壳句柄账 ∩ 设备在场」唯一收口（`authoritativeOpenState`）——设备不在时不再继承旧缓存报 `open:true`；`listPorts/listSessions/receiveStatus` 与 open 回执同源。端口归属唯一：`listSessions` 增 `portOwnerSessionId`，同口多绑时只有属主报 `open:true`。`stale` 改报「绑着但设备不在」。
