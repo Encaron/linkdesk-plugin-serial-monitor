@@ -96,7 +96,7 @@
         ],
         "example": {},
         "title": "复制",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "复制接收区中选中的文本到剪贴板。"
       },
@@ -113,7 +113,7 @@
         ],
         "example": {},
         "title": "全选",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "选中接收区的全部内容。"
       },
@@ -130,7 +130,7 @@
         ],
         "example": {},
         "title": "清空接收区",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "清空接收区显示内容（连同语法着色装饰一并清）。"
       },
@@ -147,7 +147,7 @@
         ],
         "example": {},
         "title": "清空发送区",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "清空发送输入框里的内容。"
       },
@@ -191,7 +191,7 @@
           "sessionId": "s1"
         },
         "title": "切换接收暂停",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor' && serial-monitor.sourceOpen",
         "description": "暂停/继续接收区刷新（暂停期间数据进缓冲，继续后补显示）。可传 sessionId 点名某条会话（缺省 = 当前活跃会话）；回执 { ok, sessionId, name, field, value, previous }，field 恒为 paused。⚠️ 暂停态是**视图态**（不住会话表）——目标会话没开标签页时如实回 no-view，而不是 null 解引用。⚠️ 命令面板标题恒为动作名「切换接收暂停」（与状态无关）：暂停态每条标签页各自，而标题槽全局共用一个，按态写必撒谎。",
         "params": [
@@ -226,7 +226,7 @@
         ],
         "example": {},
         "title": "导出日志",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "把接收区当前内容导出为 .txt 日志文件（弹保存对话框）。无视图时用 serial-monitor.readSince（entry/R0）取接收日志。"
       },
@@ -270,7 +270,7 @@
           "sessionId": "s1"
         },
         "title": "切换发送格式（文本 / HEX）",
-        "category": "串口监视器",
+        "category": "显示开关",
         "when": "activeEditor == 'serial-monitor'",
         "description": "在文本发送与 HEX 发送之间切换（等于发送栏那颗切换）。可传 sessionId 点名某条会话（缺省 = 当前活跃会话）。回执 { ok, sessionId, name, field, value, previous }（field 恒为 sendMode）——value 是**改后回读值**。⚠️ 标题恒为动作名（与状态无关，多会话共用一个标题槽）⇒ 读状态只看回执 value 或 serial-monitor.listSessions，⛔ 别从标题反推。",
         "params": [
@@ -321,7 +321,7 @@
           "sessionId": "s1"
         },
         "title": "切换消息回显",
-        "category": "串口监视器",
+        "category": "显示开关",
         "when": "activeEditor == 'serial-monitor'",
         "description": "打开/关闭发送内容在接收区的回显。可传 sessionId 点名某条会话（缺省 = 当前活跃会话）。回执 { ok, sessionId, name, field, value, previous }，field 恒为 showEcho（value 为改后回读值）。⚠️ 标题恒为动作名（与状态无关，多会话共用一个标题槽）⇒ 读状态只看回执 value 或 listSessions。",
         "params": [
@@ -372,7 +372,7 @@
           "sessionId": "s1"
         },
         "title": "切换行号显示",
-        "category": "串口监视器",
+        "category": "显示开关",
         "when": "activeEditor == 'serial-monitor'",
         "description": "显示/隐藏接收区行号。可传 sessionId 点名某条会话（缺省 = 当前活跃会话）。回执 { ok, sessionId, name, field, value, previous }，field 恒为 showLineNumbers（value 为改后回读值）。⚠️ 标题恒为动作名（与状态无关，多会话共用一个标题槽）⇒ 读状态只看回执 value 或 listSessions。",
         "params": [
@@ -423,7 +423,7 @@
           "sessionId": "s1"
         },
         "title": "切换系统消息独立显示",
-        "category": "串口监视器",
+        "category": "显示开关",
         "when": "activeEditor == 'serial-monitor'",
         "description": "打开/关闭「系统消息独立显示」（系统消息与数据分开显示）。🔴 这是**每条会话各自**的设置——多串口下会话1 与 会话2 互不影响，要改某一条就用 sessionId 点名（⛔ 别靠切标签页猜是哪条）。回执 { ok, sessionId, name, field, value, previous }，field 恒为 separateSystemLog（value 为改后回读值）。⚠️ 标题恒为动作名（与状态无关，多会话共用一个标题槽）⇒ 读状态只看回执 value 或 listSessions。",
         "params": [
@@ -474,7 +474,7 @@
           "sessionId": "s1"
         },
         "title": "切换自动重发",
-        "category": "串口监视器",
+        "category": "显示开关",
         "when": "activeEditor == 'serial-monitor'",
         "description": "打开/关闭自动重发。可传 sessionId 点名某条会话（缺省 = 当前活跃会话）。回执 { ok, sessionId, name, field, value, previous }，field 恒为 autoRepeat（value 为改后回读值）。⚠️ 标题恒为动作名（与状态无关，多会话共用一个标题槽）⇒ 读状态只看回执 value 或 listSessions。",
         "params": [
@@ -525,7 +525,7 @@
           "sessionId": "s1"
         },
         "title": "切换自动清屏",
-        "category": "串口监视器",
+        "category": "显示开关",
         "when": "activeEditor == 'serial-monitor'",
         "description": "打开/关闭自动清屏。可传 sessionId 点名某条会话（缺省 = 当前活跃会话）。回执 { ok, sessionId, name, field, value, previous }，field 恒为 autoClear（value 为改后回读值）。⚠️ 标题恒为动作名（与状态无关，多会话共用一个标题槽）⇒ 读状态只看回执 value 或 listSessions。",
         "params": [
@@ -556,7 +556,7 @@
           "quickSendName": "AT"
         },
         "title": "回填到发送区",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "把某颗快捷发送的内容回填进发送输入框（不发送）。",
         "params": [
@@ -582,7 +582,7 @@
           "quickSendName": "AT"
         },
         "title": "编辑",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "进入某颗快捷发送的编辑态（等于在药丸上右键 → 编辑）。编辑框是视图态，需该会话的串口标签页在场。",
         "params": [
@@ -630,7 +630,7 @@
           "quickSendName": "AT"
         },
         "title": "删除",
-        "category": "串口监视器",
+        "category": "接收区操作",
         "when": "activeEditor == 'serial-monitor'",
         "description": "删除某颗快捷发送（等于在药丸上右键 → 删除）。无需视图在场（会话数据是模块级）。",
         "params": [
@@ -695,7 +695,7 @@
           "baudRate": 115200
         },
         "title": "打开端口",
-        "category": "串口监视器",
+        "category": "端口与会话",
         "when": "activeEditor == 'serial-monitor'",
         "description": "打开串口端口——可指定 COM 口 / 波特率 / 帧格式（数据位·停止位·校验）；与界面点「打开」走同一条链路（侧栏灯、会话表一起动）。已在开则不动（设备在场时）；若表里开着而设备已从串口清单消失（拔线残留的僵尸句柄）⇒ 清掉句柄并如实回 {ok:false, code:EDEVICE}——不再「报已被打开」撒谎；设备插回后用 serial-monitor.reopen 一步恢复。无需视图在场。⚠️ 多会话下给 portName 必须同时点 sessionId：只给 portName 会改绑「当前活跃会话」的口，而活跃会话随前台标签页变（同一条命令两种结果）——这种调用会被拒，报错里带各会话当前绑的口与修法。回执带 previousPortName（本次改绑前那个口，原本未绑为 null）。",
         "params": [
@@ -737,7 +737,7 @@
           "portName": "COM3"
         },
         "title": "关闭端口",
-        "category": "串口监视器",
+        "category": "端口与会话",
         "when": "activeEditor == 'serial-monitor'",
         "description": "关闭已打开的串口端口（按口显式熄灯，走与界面同一写入链路）。未开则如实回 alreadyClosed，不假装关过。🔴 回执里的 sessionId 是**这个口的属主会话**（⛔ 不再是「解析出来的那条会话」——真机上曾出现「关 48 的 COM3，回执却报 49」）；点名了别的会话时另带 requestedSessionId，如实回。",
         "params": [
@@ -791,7 +791,7 @@
           "sessionId": "s1"
         },
         "title": "关闭串口会话",
-        "category": "串口监视器",
+        "category": "端口与会话",
         "when": "activeEditor == 'serial-monitor'",
         "description": "关闭一个串口会话（等于侧栏会话条目上的 ✕）：开着串口会先断开、再关标签页、再删会话。「关闭时提示」配置开着且未传 confirm 时先弹确认框（用户不点头 = 不做，如实回 denied）。",
         "params": [
@@ -827,7 +827,7 @@
           "coding": "UTF-8"
         },
         "title": "设置发送编码",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "activeEditor == 'serial-monitor'",
         "description": "设置本会话的发送编码（等于侧栏「发送编码」下拉）——可选 UTF-8 / GB2312 / Shift-JIS / Latin-1。发送单条消息时的临时编码走 serial-monitor.send 的 encoding 实参，不改本设置。",
         "params": [
@@ -883,7 +883,7 @@
           "portName": "COM3"
         },
         "title": "发送",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "false",
         "description": "往串口发数据（文本或 HEX）——文本可指定编码（缺省用目标会话的发送编码）。不传 portName 时按「缺省唯一口」语义发送。when=false：纯程序化命令，不进命令面板。",
         "params": [
@@ -992,7 +992,7 @@
           "portName": "COM3"
         },
         "title": "读取接收数据",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "false",
         "description": "拉取式读数——把接收日志里「取法指定那段」的数据按到达顺序读回来（游标 = 上一次回执里的 cursor）。⛔ 不是订阅：一问一答，配 CLI/MCP 的请求/响应形状。取法三选一（互斥）：since（游标）/ tail（最近 N 条）/ afterMark（命名游标）；prefix / grep 是正交过滤器（服务端做，游标照常前进，回执带 scanned/matched）。⚠️ 什么都不传 ⇒ {ok:true, noop:true, reason:cursor-required, cursor:当前水位}——**不再回放 200 行历史**（旧日志当新现象是误判根）；要整个缓冲显式传 since:0（回执带 history:true）。回执三态：有新数据 {ok:true, items, cursor, count, lost} / 没有新的 {ok:true, noop:true, reason:no-new-data} / 调用不成立 {ok:false, noop:true, reason:bad-since|bad-tail|bad-limit|bad-port|bad-prefix|bad-grep|bad-until|bad-timeout|mode-conflict|cursor-ahead|no-serial-face} 或失败 {ok:false, code:EBADARGS|ENOMARK|EDEVICE}。lost = 已滚出缓冲、读不到的条数（大于 0 说明你落后了；含他口——游标是全局面上的位置）；limit 超上限（1000）⇒ 钳到上限并回 truncated:true（不静默截）。每条 item 带 seq / portName / text（wire 原样）/ hex / ts / uptimeMs（以本口最近一次 openPort 为原点的单调毫秒数，重连后从 0 附近重来；原点未知为 null）。回执随行 state:{paused, portOpen, devicePresent}（点名 portName，或恰有一条绑口会话时能给；口定不下来为 null）——⚠️ paused 是**视图暂停**（只冻结界面显示），AI 读数不受它影响、数据照收。untilRegex：服务端阻塞等一行命中，timeoutMs 必填（1–60000 毫秒，⛔ 不设无限等）且要小于 CLI/命令层超时，否则命令层先超时看不到 timedOut；命中 {ok:true, matched:true, line, cursor, tookMs}，超时 {ok:true, matched:false, timedOut:true, cursor, tookMs}（超时不是错误）。无需视图在场；串口仍由本软件持有，AI 不自己开。when=false：纯程序化命令，不进命令面板。",
         "params": [
@@ -1091,7 +1091,7 @@
         ],
         "example": {},
         "title": "接收面水位",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "false",
         "description": "读接收面的水位（不拉数据）：当前游标 cursor、缓冲里最老一条的序号 first、保留条数 count、容量 capacity、全局面最近一次收到数据的时刻 lastDataAt 与距它 idleMs（从未收到为 null），以及每口 {portName, count, open, devicePresent, lastDataAt, idleMs, state:{paused, portOpen, devicePresent}}——口开态读主进程 getStatus（真源）；devicePresent 由插件枚举串口清单判断（拔掉即 false，读不到为 null 不猜）；paused 是视图暂停（只冻结界面显示，AI 读数不受影响；没挂视图为 null）。AI 用它分辨「口没开 / 开了但设备没说话 / 设备已拔 / 界面被暂停」，再决定拉不拉。无需视图在场。when=false：纯程序化命令，不进命令面板。"
       },
@@ -1123,7 +1123,7 @@
         ],
         "example": {},
         "title": "列出串口会话",
-        "category": "串口监视器",
+        "category": "端口与会话",
         "when": "false",
         "description": "读会话面：有哪几条会话、谁是活跃会话、每条的口与收发设置现况（sessionId / name / portName / open / devicePresent / stale / viewMounted / paused / baudRate / sendMode / sendCoding / receiveCoding / showEcho / showLineNumbers / separateSystemLog / autoRepeat / autoClear）。🔴 多串口下会话是**多条并立**的（每条一个口、一套设置、一个标签页）——要用会话相关命令（toggle* / setSendCoding / closeSession…）先读这里拿 sessionId。viewMounted = 该会话此刻有没有挂载标签页（视图态命令如 copy / clear / togglePause 要靠它）；paused 没挂载时如实回 null（⛔ 不报 false 假装问过）。05 案：devicePresent = 这个口的设备还在不在串口清单里（拔掉即 false，读不到为 null）；stale = open 为 true 且 devicePresent 确认为 false（「表里说开着，设备其实没了」——拔插 USB 后用这条判谁需要 reopen）。无需视图在场。when=false：纯程序化命令，不进命令面板。"
       },
@@ -1150,7 +1150,7 @@
         ],
         "example": {},
         "title": "列出可用串口",
-        "category": "串口监视器",
+        "category": "端口与会话",
         "when": "false",
         "description": "读硬件面：这台机器上现在有哪几个串口（与界面「端口」下拉同一条腿，读数不可能与 UI 分叉）。每条回 {portName, description, open, sessionId}——open = 插件的 per-port 权威态（侧栏灯同一份），sessionId = 这个口绑在哪条会话上（没绑则 null）。🔴 要指定口做事时先读这里挑 portName（再去 listSessions 拿 sessionId）：门③ 只有 exec，别猜口名。一个口都没有 ⇒ 如实回 {ok:true,count:0,ports:[]}（不是报错）；读口失败 ⇒ 载荷里出声 {ok:false,noop:true,reason:read-failed}——「问不出来」不等于「没有口」。无需视图在场。when=false：纯程序化命令，不进命令面板。"
       },
@@ -1194,7 +1194,7 @@
           "portName": "COM3"
         },
         "title": "重开端口",
-        "category": "串口监视器",
+        "category": "端口与会话",
         "when": "false",
         "description": "拔插 USB 后一步恢复：closePort → 等一小段（200ms）→ openPort（同一会话、同参数——波特率/帧格式/编码从属主会话读起）。成功回 {ok:true, sessionId, portName, recovered:true, tookMs}。设备不在（串口清单里没有这个口）⇒ {ok:false, code:EDEVICE, hint}——⛔ 不做自动重连轮询；端口号可能变，先 serial-monitor.listPorts 核对再点名 portName。端口没绑在任何会话上 ⇒ ENOSESSION（参数无从读起）。设备在场但怀疑句柄已死（拔插另一种残留）也用它显式重开。无需视图在场。when=false：纯程序化命令，不进命令面板。",
         "params": [
@@ -1240,7 +1240,7 @@
           "name": "boot-start"
         },
         "title": "标记游标",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "false",
         "description": "给当前游标水位起名（命名游标，存插件内存——池页面 reload 即失效）：serial-monitor.mark {\"name\":\"boot-start\"} → {ok:true, name, cursor, sessionId, previous}。同名覆盖，previous = 覆盖前的旧游标；cursor 一并返回，调用方想自己存也行。之后 serial-monitor.readSince {\"afterMark\":\"boot-start\"} 从这里往后读；mark 不存在 ⇒ {ok:false, code:ENOMARK}。无需视图在场。when=false：纯程序化命令，不进命令面板。",
         "params": [
@@ -1305,7 +1305,7 @@
           "portName": "COM3"
         },
         "title": "发送并等待应答",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "false",
         "description": "发一条指令并等服务端收到应答——一次调用替代「send → 睡 → readSince」三步（竞态由服务端消化）。内部：记游标 → sendText（按会话发送编码）→ 服务端阻塞等 expect（**子串匹配**，AT 应答里的正则元字符不误伤）→ 回命中行与沿途收到的行。命中 {ok:true, matched:true, line, lines, elapsedMs, cursor}；超时 {ok:true, matched:false, timedOut:true, lines, elapsedMs, cursor}（lines = 已收到的内容，超时不是错误）；同一口并发 query ⇒ {ok:false, code:EBUSY}（⛔ 不排队）；发送失败 ⇒ ESENDFAIL；等待中设备被拔 ⇒ EDEVICE。timeoutMs 必填（1–60000 毫秒，⛔ 不设无限等）且要小于 CLI/命令层超时。无需视图在场。when=false：纯程序化命令，不进命令面板。",
         "params": [
@@ -1353,7 +1353,7 @@
           "portName": "COM3"
         },
         "title": "复位板子",
-        "category": "串口监视器",
+        "category": "收发与读取",
         "when": "false",
         "description": "用 DTR/RTS 电气复位板子（只调既有串口能力，零新 IPC）：拉低 → 等 holdMs（缺省 100ms）→ 拉高；method=both 时 DTR 与 RTS 同相同步拉。成功回 {ok:true, portName, method, holdMs, tookMs}（tookMs < 1 秒——替代「重烧录 20 秒当复位」）。⚠️ 这是电气复位：板子要接了复位电路才生效（常见开发板都接了；没接时命令成功但板子不会重启——这是硬件事实，不是错误）。端口没开 ⇒ {ok:false, code:ENOPORT}。无需视图在场。when=false：纯程序化命令，不进命令面板。",
         "params": [
